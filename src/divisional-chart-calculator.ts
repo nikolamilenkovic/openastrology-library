@@ -674,6 +674,7 @@ export class DivisionalChartCalculator {
                 nakshatra,
                 nakshatraPada,
                 pada: nakshatraPada,
+                dignity: ZodiacUtils.getVedicDignity(planetName as Planet, sign),
                 house: 1, // Will be recalculated based on new ascendant
                 aspects: [] // Initialize empty aspects array
             };

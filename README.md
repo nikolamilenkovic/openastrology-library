@@ -158,6 +158,14 @@ See [LICENSING.md](LICENSING.md) for detailed information.
 
 ## Changelog
 
+### 1.1.3
+#### Bug Fixes
+- Fixed divisional charts (D2-D60) carrying over `dignity` from D1. `DivisionalChartCalculator.calculateDivisionalChart` now computes each planet's dignity from its sign in the divisional chart (e.g. Venus in D10 Pisces is now `exalted` instead of the D1 value)
+
+#### Known limitations
+- Divisional chart objects still include `ashtakavarga`, `dashas`, `ayanamsa` and `birthDateUtc` copied from D1; they are not recalculated for the divisional chart
+- Vedic dignity is limited to `exalted`, `debilitated`, `own_sign` and `neutral` (no moolatrikona or friendly/enemy)
+
 ### 1.1.2
 #### Bug Fixes
 - Fixed `AspectCalculator.getAspectDescription` labeling special Vedic aspects (Mars 4th/8th, Jupiter/Rahu/Ketu 5th/9th, Saturn 3rd/10th) with the raw aspect offset instead of the resolved absolute house number, producing incorrect house labels in D1 and all divisional charts

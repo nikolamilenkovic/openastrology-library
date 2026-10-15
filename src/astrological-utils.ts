@@ -1,7 +1,31 @@
-import { Planet, ZodiacSign, Nakshatra, HouseNumber, DegreeDMS } from './types/vedic.types';
+import { Planet, ZodiacSign, Nakshatra, HouseNumber, DegreeDMS, VedicDignity } from './types/vedic.types';
 
 // Zodiac Sign Utilities
 export class ZodiacUtils {
+    static getVedicDignity(planet: Planet, sign: ZodiacSign): VedicDignity {
+        const exaltation: Record<Planet, ZodiacSign> = {
+            sun: 'aries', moon: 'taurus', mars: 'capricorn', mercury: 'virgo',
+            jupiter: 'cancer', venus: 'pisces', saturn: 'libra',
+            rahu: 'gemini', ketu: 'sagittarius'
+        };
+        const debilitation: Record<Planet, ZodiacSign> = {
+            sun: 'libra', moon: 'scorpio', mars: 'cancer', mercury: 'pisces',
+            jupiter: 'capricorn', venus: 'virgo', saturn: 'aries',
+            rahu: 'sagittarius', ketu: 'gemini'
+        };
+        const ownSigns: Record<Planet, ZodiacSign[]> = {
+            sun: ['leo'], moon: ['cancer'], mars: ['aries', 'scorpio'],
+            mercury: ['gemini', 'virgo'], jupiter: ['sagittarius', 'pisces'],
+            venus: ['taurus', 'libra'], saturn: ['capricorn', 'aquarius'],
+            rahu: [], ketu: []
+        };
+
+        if (exaltation[planet] === sign) return 'exalted';
+        if (debilitation[planet] === sign) return 'debilitated';
+        if (ownSigns[planet]?.includes(sign)) return 'own_sign';
+        return 'neutral';
+    }
+
     static readonly SIGNS: ZodiacSign[] = [
         'aries', //
         'taurus',
